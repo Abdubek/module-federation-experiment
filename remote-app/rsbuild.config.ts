@@ -21,6 +21,8 @@ export default defineConfig({
           eager: false,
           requiredVersion: '^18.3.1',
         },
+        // i18next NOT shared - each app has its own instance
+        // Removed from shared to avoid async loading issues
       },
     },
   },

@@ -2,14 +2,37 @@ import './App.css';
 import {Router, RouterProvider} from "@tanstack/react-router";
 import {useEffect, useState} from "react";
 import {routeTree} from "./root.tsx";
+import i18n from './i18n';
 
 const router = new Router({
   routeTree,
   basepath: '/remote'
 });
 
-function App({ currentPath }: { currentPath: string }) {
+function App({ currentPath, currentLanguage }: { currentPath: string, currentLanguage?: string }) {
   const [isExternalNavigation, setIsExternalNavigation] = useState(false);
+
+  // Sync language with host app
+  useEffect(() => {
+    if (currentLanguage && currentLanguage !== i18n.language) {
+      console.log("[remote] syncing language to:", currentLanguage);
+      i18n.changeLanguage(currentLanguage);
+    }
+  }, [currentLanguage]);
+
+  // Listen for language change messages from host
+  useEffect(() => {
+    const handleLanguageChange = (event: MessageEvent) => {
+      if (event.data.type === 'LANGUAGE_CHANGE') {
+        const newLanguage = event.data.language;
+        console.log("[remote] received LANGUAGE_CHANGE:", newLanguage);
+        i18n.changeLanguage(newLanguage);
+      }
+    };
+
+    window.addEventListener('message', handleLanguageChange);
+    return () => window.removeEventListener('message', handleLanguageChange);
+  }, []);
 
   useEffect(() => {
     if (currentPath && currentPath.startsWith('/remote')) {

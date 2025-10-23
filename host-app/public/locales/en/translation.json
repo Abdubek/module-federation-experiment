@@ -1,0 +1,15 @@
+{
+  "Welcome to React": "Welcome to React and react-i18next",
+  "Host Application Home": "Host Application Home",
+  "This is the host application using React Router": "This is the host application using React Router",
+  "About Host Application": "About Host Application",
+  "Host app with React Router routing": "Host app with React Router routing",
+  "this is the host app": "this is the host app",
+  "Home": "Home",
+  "About": "About",
+  "Remote App": "Remote App",
+  "Loading Remote App...": "Loading Remote App...",
+  "Language": "Language",
+  "English": "English",
+  "French": "French"
+}

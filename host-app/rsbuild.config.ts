@@ -20,6 +20,9 @@ export default defineConfig({
           eager: true,
           requiredVersion: '^18.3.1',
         },
+        // i18next NOT shared as singleton - each app has its own instance
+        // But we don't share them at all to avoid async loading issues
+        // Each app will use its own bundled version
       },
     }
   }
